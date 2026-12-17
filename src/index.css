@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-vault-bg: #0A0A0F;
+  --color-vault-surface: #12121A;
+  --color-vault-elevated: #171722;
+  --color-vault-accent: #00B4FF;
+  --color-vault-accent-hover: #29C2FF;
+  --color-vault-muted: #9CA3AF;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0F;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0A0F;
+    color: #F8FAFC;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Subtle electric-blue showroom glow strictly reserved for hero & primary focal points */
+.vault-hero-glow {
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 48%,
+    rgba(0, 180, 255, 0.28) 0%,
+    rgba(0, 180, 255, 0.11) 42%,
+    rgba(10, 10, 15, 0) 74%
+  );
+}
+
+.vault-btn-glow {
+  box-shadow: 0 0 28px -6px rgba(0, 180, 255, 0.55);
+}
+
+.vault-btn-glow:hover {
+  box-shadow: 0 0 36px -4px rgba(0, 180, 255, 0.72);
+}
+
+/* Realistic matte black physical gallery frame */
+.vault-frame-outer {
+  background: linear-gradient(145deg, #272732 0%, #14141b 38%, #0c0c11 100%);
+  box-shadow:
+    0 24px 50px -18px rgba(0, 0, 0, 0.85),
+    0 8px 18px -8px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.vault-frame-inner {
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* CSS 3D fallback float & gentle sway for hero poster */
+.vault-perspective {
+  perspective: 1200px;
+}
+
+@keyframes vaultFloatRotate {
+  0% {
+    transform: rotateY(-18deg) rotateX(4deg) translateY(0px);
+  }
+  50% {
+    transform: rotateY(18deg) rotateX(-3deg) translateY(-10px);
+  }
+  100% {
+    transform: rotateY(-18deg) rotateX(4deg) translateY(0px);
+  }
+}
+
+.vault-css-3d-poster {
+  transform-style: preserve-3d;
+  animation: vaultFloatRotate 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Smooth page entrance (compositor-only, fast & zero-latency legible) */
+@keyframes vaultPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vault-page-enter {
+  animation: vaultPageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll reveal helper — content remains immediately visible to reduced-motion and non-JS */
+.vault-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vault-reveal[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vault-css-3d-poster {
+    animation: none;
+    transform: rotateY(-12deg) rotateX(3deg);
+  }
+  .vault-page-enter,
+  .vault-reveal,
+  .vault-reveal[data-visible="false"] {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

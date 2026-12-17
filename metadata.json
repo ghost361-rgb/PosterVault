@@ -1,0 +1,6 @@
+{
+  "name": "PosterVault",
+  "description": "Premium framed posters crafted in Gujranwala, Pakistan and delivered nationwide with Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
